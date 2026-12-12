@@ -27,7 +27,7 @@ public class AuthController {
         }
 
         clearCookie(ctx);
-        ctx.redirect("/unauthorized.html");
+        ctx.redirect("/unauthorized");
     }
 
     public static void setCookie(Context ctx, User user) {

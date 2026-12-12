@@ -29,10 +29,13 @@ public class App {
                         AppRole.CUSTOMER, AppRole.ADMIN);
             });
 
-            config.routes.get("/", ctx -> ctx.redirect("/login.html"));
-            config.routes.get("/login", ctx -> ctx.redirect("/login.html"));
+            config.routes.get("/", ctx -> ctx.redirect("/login"));
+            config.routes.get("/login", ctx ->
+                    ctx.render("jte/login.jte", java.util.Collections.emptyMap()));
             config.routes.get("/register", ctx ->
                     ctx.render("jte/register.jte", java.util.Collections.emptyMap()));
+            config.routes.get("/unauthorized", ctx ->
+                    ctx.render("jte/unauthorized.jte", java.util.Collections.emptyMap()));
             config.routes.post("/register", usersController::register);
             config.routes.post("/login", AuthController::authenticate);
             config.routes.get("/logout", AuthController::logout);
@@ -82,7 +85,7 @@ public class App {
 
     private static void denyOrderAccess(Context ctx) {
         AuthController.clearCookie(ctx);
-        ctx.redirect("/unauthorized.html");
+        ctx.redirect("/unauthorized");
         ctx.skipRemainingHandlers();
     }
 }

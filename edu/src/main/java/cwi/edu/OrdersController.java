@@ -52,6 +52,7 @@ public class OrdersController implements CrudHandler {
             Map<String, Object> model = new HashMap<>();
             model.put("user", user);
             model.put("orders", userOrders);
+            model.put("isAdmin", "ADMIN".equals(user.getRole()));
             ctx.render("jte/orders.jte", model);
         }
     }
@@ -244,6 +245,7 @@ public class OrdersController implements CrudHandler {
         model.put("user", user);
         model.put("order", order);
         model.put("items", items);
+        model.put("isAdmin", "ADMIN".equals(user.getRole()));
         ctx.render("jte/order.jte", model);
     }
 

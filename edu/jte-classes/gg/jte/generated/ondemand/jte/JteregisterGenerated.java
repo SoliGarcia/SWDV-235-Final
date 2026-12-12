@@ -1,0 +1,17 @@
+package gg.jte.generated.ondemand.jte;
+@SuppressWarnings("unchecked")
+public final class JteregisterGenerated {
+	public static final String JTE_NAME = "jte/register.jte";
+	public static final int[] JTE_LINE_INFO = {0,0,0,0,0,0,3,3,55,55,55,56,56,56,56,56,56};
+	public static void render(gg.jte.html.HtmlTemplateOutput jteOutput, gg.jte.html.HtmlInterceptor jteHtmlInterceptor) {
+		gg.jte.generated.ondemand.jte.JtelayoutGenerated.render(jteOutput, jteHtmlInterceptor, "Register", new gg.jte.html.HtmlContent() {
+			public void writeTo(gg.jte.html.HtmlTemplateOutput jteOutput) {
+				jteOutput.writeContent("\r\n      <main class=\"row justify-content-center\">\r\n        <div class=\"col-md-6 col-lg-5\">\r\n          <h1>Online Orders</h1>\r\n          <h2>Create account</h2>\r\n          <form id=\"register\">\r\n            <div class=\"mb-3\">\r\n              <label class=\"form-label\" for=\"username\">Username</label>\r\n              <input class=\"form-control\" id=\"username\" name=\"username\" required maxlength=\"50\">\r\n            </div>\r\n            <div class=\"mb-3\">\r\n              <label class=\"form-label\" for=\"email\">Email</label>\r\n              <input class=\"form-control\" id=\"email\" name=\"email\" type=\"email\" required maxlength=\"255\">\r\n            </div>\r\n            <div class=\"mb-3\">\r\n              <label class=\"form-label\" for=\"firstName\">First name</label>\r\n              <input class=\"form-control\" id=\"firstName\" name=\"firstName\" required maxlength=\"100\">\r\n            </div>\r\n            <div class=\"mb-3\">\r\n              <label class=\"form-label\" for=\"lastName\">Last name</label>\r\n              <input class=\"form-control\" id=\"lastName\" name=\"lastName\" required maxlength=\"100\">\r\n            </div>\r\n            <div class=\"mb-3\">\r\n              <label class=\"form-label\" for=\"password\">Password</label>\r\n              <input class=\"form-control\" id=\"password\" name=\"password\" type=\"password\" required minlength=\"8\">\r\n            </div>\r\n            <button class=\"btn btn-primary\" type=\"submit\">Register</button>\r\n          </form>\r\n          <p id=\"error\" class=\"text-danger mt-3\" role=\"alert\"></p>\r\n          <p><a href=\"/login\">Back to login</a></p>\r\n        </div>\r\n      </main>\r\n      <script>\r\n        document.getElementById(\"register\").onsubmit = async function (event) {\r\n            event.preventDefault();\r\n            const form = new FormData(event.target);\r\n            try {\r\n                const response = await fetch(\"/register\", {\r\n                    method: \"POST\",\r\n                    headers: { \"Content-Type\": \"application/json\" },\r\n                    body: JSON.stringify(Object.fromEntries(form))\r\n                });\r\n                if (response.ok) {\r\n                    location.href = response.headers.get(\"Location\") || \"/orders\";\r\n                } else {\r\n                    document.getElementById(\"error\").textContent = await response.text();\r\n                }\r\n            } catch (error) {\r\n                document.getElementById(\"error\").textContent = \"Registration failed.\";\r\n            }\r\n        };\r\n      </script>\r\n    ");
+			}
+		}, false);
+		jteOutput.writeContent("\r\n");
+	}
+	public static void renderMap(gg.jte.html.HtmlTemplateOutput jteOutput, gg.jte.html.HtmlInterceptor jteHtmlInterceptor, java.util.Map<String, Object> params) {
+		render(jteOutput, jteHtmlInterceptor);
+	}
+}

@@ -10,6 +10,7 @@ import org.apache.ibatis.session.SqlSession;
 public class Account {
     private static final int MAX_USERNAME_LENGTH = 50;
     private static final int MAX_EMAIL_LENGTH = 255;
+    private static final int MAX_NAME_LENGTH = 100;
 
     public List<User> getAllUsers() {
         try (SqlSession session = MyBatisConfiguration.getSqlSessionFactory().openSession()) {
@@ -38,8 +39,8 @@ public class Account {
     public User updateUser(long id, User changes) {
         String username = cleanUsername(changes.getUsername());
         String email = cleanEmail(changes.getEmail());
-        String firstName = cleanRequired(changes.getFirstName(), 100);
-        String lastName = cleanRequired(changes.getLastName(), 100);
+        String firstName = cleanRequired(changes.getFirstName(), MAX_NAME_LENGTH);
+        String lastName = cleanRequired(changes.getLastName(), MAX_NAME_LENGTH);
         if (username == null || email == null || firstName == null || lastName == null
                 || !validRole(changes.getRole())) {
             throw new AccountException(400,
@@ -96,8 +97,8 @@ public class Account {
         String username = cleanUsername(user.getUsername());
         String password = user.getPassword();
         String email = cleanEmail(user.getEmail());
-        String firstName = cleanRequired(user.getFirstName(), 100);
-        String lastName = cleanRequired(user.getLastName(), 100);
+        String firstName = cleanRequired(user.getFirstName(), MAX_NAME_LENGTH);
+        String lastName = cleanRequired(user.getLastName(), MAX_NAME_LENGTH);
         if (username == null || email == null || firstName == null || lastName == null
                 || password == null || password.length() < 8 || !validRole(role)) {
             throw new AccountException(400,
@@ -188,8 +189,19 @@ public class Account {
         }
         String cleaned = email.trim().toLowerCase(Locale.ROOT);
         int at = cleaned.indexOf('@');
-        if (at <= 0 || at != cleaned.lastIndexOf('@') || at == cleaned.length() - 1
-                || cleaned.length() > MAX_EMAIL_LENGTH || cleaned.contains(" ")) {
+        if (at <= 0) {
+            return null;
+        }
+        if (at != cleaned.lastIndexOf('@')) {
+            return null;
+        }
+        if (at == cleaned.length() - 1) {
+            return null;
+        }
+        if (cleaned.length() > MAX_EMAIL_LENGTH) {
+            return null;
+        }
+        if (cleaned.contains(" ")) {
             return null;
         }
         return cleaned;

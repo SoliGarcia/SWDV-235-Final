@@ -1,23 +1,38 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Register</title>
-</head>
-<body>
-    <h1>Online Orders</h1>
-    <h2>Create account</h2>
-    <form id="register">
-        <p><label>Username <input name="username" required maxlength="50"></label></p>
-        <p><label>Email <input name="email" type="email" required maxlength="255"></label></p>
-        <p><label>First name <input name="firstName" required maxlength="100"></label></p>
-        <p><label>Last name <input name="lastName" required maxlength="100"></label></p>
-        <p><label>Password <input name="password" type="password" required minlength="8"></label></p>
-        <button>Register</button>
-    </form>
-    <p id="error"></p>
-    <p><a href="/login.html">Back to login</a></p>
-    <script>
+@template.jte.layout(
+    title = "Register",
+    content = @`
+      <main class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <h1>Online Orders</h1>
+          <h2>Create account</h2>
+          <form id="register">
+            <div class="mb-3">
+              <label class="form-label" for="username">Username</label>
+              <input class="form-control" id="username" name="username" required maxlength="50">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-control" id="email" name="email" type="email" required maxlength="255">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="firstName">First name</label>
+              <input class="form-control" id="firstName" name="firstName" required maxlength="100">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="lastName">Last name</label>
+              <input class="form-control" id="lastName" name="lastName" required maxlength="100">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="password">Password</label>
+              <input class="form-control" id="password" name="password" type="password" required minlength="8">
+            </div>
+            <button class="btn btn-primary" type="submit">Register</button>
+          </form>
+          <p id="error" class="text-danger mt-3" role="alert"></p>
+          <p><a href="/login">Back to login</a></p>
+        </div>
+      </main>
+      <script>
         document.getElementById("register").onsubmit = async function (event) {
             event.preventDefault();
             const form = new FormData(event.target);
@@ -36,6 +51,6 @@
                 document.getElementById("error").textContent = "Registration failed.";
             }
         };
-    </script>
-</body>
-</html>
+      </script>
+    `
+)
